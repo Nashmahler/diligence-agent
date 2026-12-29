@@ -24,7 +24,8 @@ jobs:
       - name: Run agent
         env:
           DILIGENCE_API_KEY: ${{ secrets.DILIGENCE_API_KEY }}
-        run: python -m diligence ${{ inputs.deal }}
+          DEAL: ${{ inputs.deal }}
+        run: python -m diligence $DEAL
       - name: Show status notes
         if: always()
         run: cat runs/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "No notes written." >> "$GITHUB_STEP_SUMMARY"
