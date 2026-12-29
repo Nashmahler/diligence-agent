@@ -1,0 +1,35 @@
+name: Run diligence agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      deal:
+        description: "Deal id (leave blank for all sample deals)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Run agent
+        env:
+          DILIGENCE_API_KEY: ${{ secrets.DILIGENCE_API_KEY }}
+        run: python -m diligence ${{ inputs.deal }}
+      - name: Show status notes
+        if: always()
+        run: cat runs/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "No notes written." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: status-notes
+          path: runs/
