@@ -31,7 +31,7 @@ Three fictional deals, fictional sellers and buyers:
 - Nothing is written to HubSpot without a person approving it, enforced in code.
 - At most 2 Claude calls per deal. A reply cut off at max_tokens counts as a failure.
 - Every run is logged (what happened, what failed).
-- Public repo: never mention job searching, applications, resumes, or any specific company the build was aimed at. Never commit secrets (HubSpot key and Anthropic key live in a local .env or GitHub Actions secrets).
+- Never commit secrets (HubSpot key and Anthropic key live in a local .env or GitHub Actions secrets).
 - Not tax or legal advice; the README says so.
 
 ## Stack
