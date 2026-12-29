@@ -129,3 +129,15 @@ def test_cut_off_reply_counts_as_failure_and_calls_are_capped():
     with pytest.raises(ExtractError):
         extract(load_checklist(), load_deal("cedar-flats-solar")[1], client)
     assert client.calls == MAX_CALLS
+
+
+def test_nothing_from_a_draft_cost_audit_counts_as_cleared():
+    facts = [
+        F("term_sheet.md", "credit_amount", "5400000", "Credit amount to be transferred: $5,400,000."),
+        F("cost_audit.md", "credit_amount", "5400000", "Resulting credit amount: $5,400,000."),
+        F("cost_audit.md", "eligible_basis", "18000000", "Eligible basis: $18,000,000."),
+        F("cost_audit.md", "credit_rate", "0.30", "Credit rate applied: 30% (base rate with prevailing wage and apprenticeship)."),
+    ]
+    r = run("granite-point-storage", facts)
+    assert not any("cost audit" in p.lower() or "Credit amount" in p for p in r["passed"])
+    assert len(r["waiting"]) == 3 and all("cost_audit.md" in w for w in r["waiting"])

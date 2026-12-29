@@ -28,6 +28,11 @@ def status_note(meta, result):
         lines += [f"- {p}" for p in result["passed"]]
         lines.append("")
 
+    if result.get("waiting"):
+        lines.append("### Not checked yet")
+        lines += [f"- {w}" for w in result["waiting"]]
+        lines.append("")
+
     if result["unverified_facts"]:
         lines.append("### Facts the agent couldn't verify (shown to no one as fact)")
         for f in result["unverified_facts"]:

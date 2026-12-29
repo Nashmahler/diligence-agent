@@ -19,7 +19,8 @@ def _facts_by(verified):
 def run_checks(checklist, meta, docs, verified, rejected=(), today=None):
     today = today or date.today()
     by = _facts_by(verified)
-    open_items, passed = [], []
+    open_items, passed, waiting = [], [], []
+    blocked_docs = set()  # missing or draft: nothing from them counts as cleared
 
     def add(item, problem, owner, quotes=()):
         open_items.append({"item": item, "problem": problem, "owner": owner, "quotes": list(quotes)})
@@ -30,9 +31,11 @@ def run_checks(checklist, meta, docs, verified, rejected=(), today=None):
             continue
         if doc not in docs:
             add(item["name"], f"{doc} has not been received", "Seller")
+            blocked_docs.add(doc)
             continue
         if doc == "cost_audit.md" and DRAFT_RE.search(docs[doc]):
             add(item["name"], "cost audit is a draft and not signed", "Seller")
+            blocked_docs.add(doc)
             continue
         missing = [f for f in item["facts"] if (doc, f) not in by]
         if missing:
@@ -41,6 +44,10 @@ def run_checks(checklist, meta, docs, verified, rejected=(), today=None):
             passed.append(item["name"])
 
     for c in checklist.get("consistency_checks", []):
+        needs = set(c.get("documents", ["cost_audit.md"]))
+        if needs & blocked_docs:
+            waiting.append(f"{c['name']} (waiting on {', '.join(sorted(needs & blocked_docs))})")
+            continue
         if "formula" in c:
             basis = by.get(("cost_audit.md", "eligible_basis"))
             rate = by.get(("cost_audit.md", "credit_rate"))
@@ -71,6 +78,7 @@ def run_checks(checklist, meta, docs, verified, rejected=(), today=None):
         "status": "Ready for risk cover" if not open_items else f"Blocked: {len(open_items)} open item(s)",
         "open_items": open_items,
         "passed": passed,
+        "waiting": waiting,
         "unverified_facts": list(rejected),
         "days_to_close": days_to_close,
         "today": today.isoformat(),
