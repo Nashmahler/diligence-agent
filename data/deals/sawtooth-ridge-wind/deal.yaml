@@ -1,0 +1,18 @@
+# Date problem: placed-in-service date differs between two documents.
+deal_id: sawtooth-ridge-wind
+project: Sawtooth Ridge Wind
+technology: Onshore wind, 96 MW
+seller: Larkspur Wind Holdings LLC
+buyer: Meridian Logistics Group
+credit_type: Investment tax credit (Section 48E)
+bonus_claimed: false
+stage: Diligence
+target_close: 2027-03-10
+documents_received:
+  term_sheet.md: 2026-12-01
+  irs_registration.md: 2026-12-08
+  placed_in_service.md: 2026-12-08
+  cost_audit.md: 2026-12-14
+  pwa_summary.md: 2026-12-14
+  feoc_certification.md: 2026-12-15
+  insurance_quote.md: 2026-12-18

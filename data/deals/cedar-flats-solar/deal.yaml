@@ -1,0 +1,19 @@
+# Clean deal: every document present and consistent.
+deal_id: cedar-flats-solar
+project: Cedar Flats Solar
+technology: Solar PV, 62 MW
+seller: Sunfield Partners LLC
+buyer: Northbank Industrial Corp.
+credit_type: Investment tax credit (Section 48E)
+bonus_claimed: true
+stage: Diligence
+target_close: 2027-02-15
+documents_received:
+  term_sheet.md: 2026-11-20
+  irs_registration.md: 2026-12-02
+  placed_in_service.md: 2026-12-02
+  cost_audit.md: 2026-12-09
+  pwa_summary.md: 2026-12-09
+  bonus_support.md: 2026-12-11
+  feoc_certification.md: 2026-12-11
+  insurance_quote.md: 2026-12-16

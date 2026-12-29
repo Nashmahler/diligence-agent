@@ -1,0 +1,17 @@
+# Missing documents: no wage and apprenticeship records, cost audit not signed.
+deal_id: granite-point-storage
+project: Granite Point Storage
+technology: Battery storage, 40 MW / 160 MWh
+seller: Harlow Energy Storage LLC
+buyer: Calder Foods Inc.
+credit_type: Investment tax credit (Section 48E)
+bonus_claimed: false
+stage: Diligence
+target_close: 2027-01-29
+documents_received:
+  term_sheet.md: 2026-11-12
+  irs_registration.md: 2026-11-24
+  placed_in_service.md: 2026-11-24
+  cost_audit.md: 2026-12-01
+  feoc_certification.md: 2026-12-03
+  insurance_quote.md: 2026-12-04

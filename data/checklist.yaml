@@ -1,0 +1,66 @@
+# Diligence checklist for a clean energy tax credit transfer (Section 6418).
+# Based on public practitioner checklists. Not tax or legal advice.
+#
+# Each item says which document should hold it and which facts to pull.
+# The model extracts facts with word-for-word quotes; code does every check.
+
+items:
+  - id: registration
+    name: IRS registration number
+    document: irs_registration.md
+    facts: [registration_number, credit_type]
+    why: The registration number must appear on both the seller's and buyer's tax returns.
+
+  - id: project_exists
+    name: Proof the project exists and is placed in service
+    document: placed_in_service.md
+    facts: [placed_in_service_date]
+    why: The placed-in-service date sets the tax year the credit belongs to.
+
+  - id: cost_basis
+    name: Signed cost audit of eligible basis
+    document: cost_audit.md
+    facts: [eligible_basis, credit_rate, credit_amount, placed_in_service_date, signed_by]
+    why: The credit is a percentage of eligible basis, so the basis has to be independently checked.
+
+  - id: wage_apprenticeship
+    name: Prevailing wage and apprenticeship compliance
+    document: pwa_summary.md
+    facts: [pwa_status]
+    why: Without it, the base credit rate drops sharply.
+
+  - id: bonus_credits
+    name: Support for any bonus credit claimed
+    document: bonus_support.md
+    required_if: bonus_claimed
+    facts: [bonus_type]
+    why: Bonus credits raise the credit amount and need their own support.
+
+  - id: foreign_entity
+    name: Foreign entity certification
+    document: feoc_certification.md
+    facts: [feoc_status]
+    why: Since July 2025, projects owned or influenced by prohibited foreign entities can lose the credit.
+
+  - id: recapture_cover
+    name: Recapture protection (insurance or indemnity)
+    document: insurance_quote.md
+    facts: [coverage_amount]
+    why: For investment tax credits, the buyer carries recapture risk if the project is sold or shut down early.
+
+  - id: term_sheet
+    name: Term sheet with price, amount and unrelated-parties statement
+    document: term_sheet.md
+    facts: [credit_amount, price_per_dollar, target_close_date, unrelated_parties]
+    why: Sets the deal terms the rest of the diligence has to support.
+
+# Cross-document checks, done in code once facts are extracted.
+consistency_checks:
+  - name: Credit amount matches between term sheet and cost audit
+    fact: credit_amount
+    documents: [term_sheet.md, cost_audit.md]
+  - name: Placed-in-service date matches between certificate and cost audit
+    fact: placed_in_service_date
+    documents: [placed_in_service.md, cost_audit.md]
+  - name: Credit amount equals eligible basis times credit rate
+    formula: eligible_basis * credit_rate == credit_amount
